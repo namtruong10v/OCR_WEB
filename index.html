@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCR Căn Cước Công Dân</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🪪</span>
+      <div>
+        <h1>OCR Căn Cước Công Dân</h1>
+        <p class="subtitle">Tải nhiều ảnh CCCD lên và đọc text ngay trên trình duyệt</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Cột trái: upload + ảnh -->
+    <section class="card">
+      <h2>1. Tải ảnh lên</h2>
+
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <input type="file" id="fileInput" accept="image/*" multiple hidden />
+        <div class="dropzone-inner">
+          <span class="dz-icon">📤</span>
+          <p><strong>Kéo &amp; thả nhiều ảnh</strong> vào đây</p>
+          <p class="muted">hoặc bấm để chọn file (chọn được nhiều — JPG, PNG...)</p>
+        </div>
+      </div>
+
+      <div class="thumbs-head hidden" id="thumbsHead">
+        <span id="thumbsCount" class="muted">0 ảnh</span>
+        <button id="clearBtn" class="btn ghost small">🗑 Xóa hết</button>
+      </div>
+      <div id="thumbs" class="thumbs"></div>
+
+      <div class="controls">
+        <label class="field">
+          <span>Ngôn ngữ</span>
+          <select id="langSelect">
+            <option value="vie+eng" selected>Tiếng Việt + Anh</option>
+            <option value="vie">Tiếng Việt</option>
+            <option value="eng">Tiếng Anh</option>
+          </select>
+        </label>
+        <button id="runBtn" class="btn primary" disabled>🔍 Đọc text</button>
+        <button id="addBtn" class="btn ghost" disabled>➕ Thêm ảnh</button>
+      </div>
+
+      <div id="progressWrap" class="progress-wrap hidden">
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+        <span id="progressLabel" class="progress-label">Đang chuẩn bị…</span>
+      </div>
+    </section>
+
+    <!-- Cột phải: kết quả -->
+    <section class="card">
+      <div class="result-head">
+        <h2>2. Kết quả</h2>
+        <button id="copyAllBtn" class="btn ghost small" disabled>📋 Sao chép tất cả</button>
+      </div>
+      <div id="results" class="results">
+        <p class="muted">Chưa có dữ liệu. Hãy tải ảnh và bấm "Đọc text".</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Xử lý 100% trên trình duyệt bằng <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener">Tesseract.js</a> — ảnh không được gửi đi đâu cả.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
